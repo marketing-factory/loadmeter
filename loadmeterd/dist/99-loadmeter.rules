@@ -1,3 +1,5 @@
 # ESP32-C3 USB-Serial/JTAG: give the loadmeter user access and start the daemon on plug-in.
 # Any ESP32-C3 matches; loadmeterd itself checks the firmware handshake.
 SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", GROUP="loadmeter", MODE="0660", TAG+="systemd", ENV{SYSTEMD_WANTS}="loadmeterd.service"
+# Keep ModemManager from probing the port (it would swallow the board's replies).
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", ENV{ID_MM_DEVICE_IGNORE}="1"

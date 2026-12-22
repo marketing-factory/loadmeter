@@ -86,7 +86,7 @@ loadmeterd -c, --calibrate       send 255 (full scale) continuously, to adjust t
   every such device and waits up to 0.5 s for a reply.
 - `--list` shows only boards that could be opened. A board already held by another process is
   not listed.
-- If no board is found, or the connection is lost or a reply is wrong, the daemon exits with an
+- If no board is found at startup, or three commands in a row get no or a wrong reply, the daemon exits with an
   error. Run it under systemd or launchd (below) to have it restart and reconnect.
 - CPU usage comes from the `sysinfo` crate (`/proc/stat` on Linux, the Mach API on macOS). Only
   Linux has been exercised so far; Windows is not supported.
