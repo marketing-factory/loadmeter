@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>de.marketing-factory.loadmeterd</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/loadmeterd</string>
+    <!--
+        To pin a board, add these two strings (-s is short for the serial flag):
+
+    <string>-s</string>
+    <string>AA11BB22CC33</string>
+    -->
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
+  <key>StandardErrorPath</key>
+  <string>/tmp/loadmeterd.log</string>
+</dict>
+</plist>

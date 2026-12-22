@@ -1,0 +1,19 @@
+[Unit]
+Description=loadmeterd - send system load to the loadmeter USB board
+# Started by udev when the board is plugged in (see 99-loadmeter.rules).
+
+[Service]
+User=loadmeter
+Group=loadmeter
+# Add "--serial <SN>" to pin a specific board.
+ExecStart=/usr/local/bin/loadmeterd
+Restart=always
+RestartSec=5
+# Sandboxing: needs only the tty device and getloadavg.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
